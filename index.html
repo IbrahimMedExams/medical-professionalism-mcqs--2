@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIGH-YIELD MEDICAL PROFESSIONALISM MCQs - Interactive Examination Simulator</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #090d16, #111827);
+            --accent-gradient: linear-gradient(90deg, #3b82f6, #10b981);
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --success: #10b981;
+            --error: #ef4444;
+            --border-subtle: #1f2937;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            direction: ltr;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* شريط الدعاء الديناميكي المثبت في الأعلى */
+        .global-prayer-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #064e3b, #022c22);
+            color: #a7f3d0;
+            text-align: center;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border-bottom: 2px solid #10b981;
+            display: none;
+            direction: rtl;
+        }
+
+        /* شاشة البداية الزجاجية الفاخرة */
+        #introScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 45px 35px;
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            animation: scaleUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .intro-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse-badge {
+            background: #ef4444;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.8s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .intro-prayer-box {
+            font-size: 19px;
+            font-weight: 600;
+            color: #a7f3d0;
+            margin: 25px 0;
+            min-height: 60px;
+            direction: rtl;
+            line-height: 1.7;
+            border-right: 4px solid #10b981;
+            padding-right: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .prayer-input-field {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(17, 24, 39, 0.8);
+            border: 2px solid #374151;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.25s ease;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .prayer-input-field:focus {
+            border-color: #3b82f6;
+        }
+
+        .start-btn {
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(59, 130, 246, 0.5);
+        }
+
+        .wrapper {
+            margin-top: 85px;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .quiz-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f2937;
+            padding: 16px 28px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-subtle);
+            font-weight: 600;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #374151;
+            border-radius: 3px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            display: none !important;
+        }
+
+        .question-card.active {
+            display: block !important;
+            animation: slideCardIn 0.3s ease-out forwards;
+        }
+
+        @keyframes slideCardIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            background: #1f2937;
+            border: 2px solid #374151;
+            padding: 16px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            color: #cbd5e1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option-item:hover {
+            background: #2d3748;
+            border-color: #3b82f6;
+            color: #60a5fa;
+            transform: translateX(4px);
+        }
+
+        .option-item.correct {
+            background-color: #064e3b !important;
+            border-color: var(--success) !important;
+            color: #a7f3d0 !important;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-item.incorrect {
+            background-color: #7f1d1d !important;
+            border-color: var(--error) !important;
+            color: #fca5a5 !important;
+            animation: shake 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .explanation-box {
+            background: linear-gradient(135deg, #064e3b, #022c22);
+            border-left: 5px solid var(--success);
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 25px;
+            display: none;
+            font-size: 15px;
+            color: #a7f3d0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .explanation-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 35px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-secondary {
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #374151;
+        }
+
+        .btn-wrong-retake {
+            background: linear-gradient(135deg, #dc2626, #e11d48);
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-wrong-retake:hover {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .summary-panel {
+            text-align: center;
+            display: none;
+        }
+
+        .score-box {
+            font-size: 68px;
+            font-weight: 800;
+            color: #60a5fa;
+            margin: 20px 0;
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 9999;
+            top: -40px;
+            animation: globalCascadeDown 2.4s linear forwards;
+        }
+
+        @keyframes globalCascadeDown {
+            0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.85; transform: translateY(40px) scale(1) rotate(30deg); }
+            100% { transform: translateY(105vh) translateX(var(--x-move)) scale(1.2) rotate(var(--rot-move)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="global-prayer-banner" id="globalPrayerBanner">
+    </div>
+
+<div id="introScreen">
+    <div class="intro-card">
+        <div class="pulse-badge">Live Simulator Engine</div>
+        <div class="intro-title">HIGH-YIELD MEDICAL PROFESSIONALISM MCQs</div>
+        
+        <div class="intro-prayer-box" id="introPrayerBox"></div>
+
+        <input type="text" class="prayer-input-field" id="userCustomPrayerInput" value="💚 لو الملف ده سهل عليكم أي حاجة، أتمنى تفتكروني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح 💚">
+        
+        <button class="start-btn" onclick="launchExamEnvironment()">➔ Enter Examination</button>
+    </div>
+</div>
+
+<div class="wrapper" id="examWrapper" style="display: none;">
+    <div class="container">
+        <div class="quiz-metrics">
+            <span id="questionNum">Question 1 of 0</span>
+            <span id="scoreBadge">Score: 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+
+        <div id="dynamicQuizContainer">
+            </div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" id="prevQuestionBtn" onclick="navigateQuestion(-1)" disabled>Previous</button>
+            <button class="btn btn-primary" id="nextQuestionBtn" onclick="navigateQuestion(1)">Next Question</button>
+        </div>
+
+        <div class="summary-panel" id="finalSummaryPanel">
+            <h2>🎉 Simulation Terminated!</h2>
+            <p id="summaryMessageText">Review your tactical score and parameters below.</p>
+            <div class="score-box" id="finalScoreDisplay">0 / 0</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px; margin: 0 auto;">
+                <button class="btn btn-primary" onclick="resetFullExamState()">Restart Full Exam</button>
+                <button class="btn btn-wrong-retake" id="retakeWrongBtn" style="display: none;" onclick="startWrongQuestionsOnlyMode()">➔ Retake Wrong Questions Only</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const defaultPrayerText = "💚 لو الملف ده سهل عليكم أي حاجة، أتمنى تفتكروني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح 💚";
+let textCharIdx = 0;
+
+function playIntroTypewriter() {
+    if (textCharIdx < defaultPrayerText.length) {
+        document.getElementById("introPrayerBox").innerHTML += defaultPrayerText.charAt(textCharIdx);
+        textCharIdx++;
+        setTimeout(playIntroTypewriter, 45);
+    }
+}
+
+// مصفوفة الأسئلة الأساسية التي سيتم حقنها من السيرفر
+const masterExamSet = [
+  {
+    "q": "Which of the following is considered one of the three essential bases of medical professionalism?",
+    "options": [
+      "a- Financial wealth",
+      "b- Communicative abilities",
+      "c- Political affiliation",
+      "d- Physical strength"
+    ],
+    "correct": 1,
+    "rationale": "Professionalism is a type of knowledge reached from a starting point of three essential bases: clinical knowledge, communicative abilities, and ethical/legal understanding."
+  },
+  {
+    "q": "Excellence, humanism, accountability, and altruism are considered the:",
+    "options": [
+      "a- Jefferson scales",
+      "b- Manchester rules",
+      "c- Core values of medical professionalism",
+      "d- Deontological principles"
+    ],
+    "correct": 2,
+    "rationale": "These elements are the basis upon which the characteristics and core values of medical professionalism are built: excellence, humanism, accountability, and altruism."
+  },
+  {
+    "q": "What is considered the \"backbone\" of physician-patient professional relationships?",
+    "options": [
+      "a- Empathy",
+      "b- Sympathy",
+      "c- Traditional authority",
+      "d- First-person autonomy"
+    ],
+    "correct": 0,
+    "rationale": "Empathy is all about the human need for understanding and is the backbone of physician-patient professional relationships."
+  },
+  {
+    "q": "While compassion binds physicians and patients, what transforms this bond into an instrument for healing?",
+    "options": [
+      "a- Rational authority",
+      "b- Empathy",
+      "c- Monopoly",
+      "d- OSCEs"
+    ],
+    "correct": 1,
+    "rationale": "Empathy transforms this bond into an instrument for caring and healing."
+  },
+  {
+    "q": "What was the purpose of the Manchester Infirmary Rules?",
+    "options": [
+      "a- To teach medical students anatomy",
+      "b- To regulate hospital administration and patient care",
+      "c- To introduce the Medical Responsibility Law",
+      "d- To test clinical skills"
+    ],
+    "correct": 1,
+    "rationale": "These rules were created to regulate hospital administration, patient care, and the responsibilities of medical staff."
+  },
+  {
+    "q": "In Miller’s Pyramid of Clinical Competence, which level represents performing clinical tasks independently?",
+    "options": [
+      "a- Knows",
+      "b- Knows How",
+      "c- Shows How",
+      "d- Does"
+    ],
+    "correct": 3,
+    "rationale": "At the top of the pyramid is \"Does\", where learners perform clinical tasks independently, demonstrating full competence."
+  },
+  {
+    "q": "According to Miller's Pyramid, OSCEs (Objective Structured Clinical Examinations) are used to assess which level?",
+    "options": [
+      "a- Knows",
+      "b- Knows How",
+      "c- Shows How",
+      "d- Does"
+    ],
+    "correct": 2,
+    "rationale": "\"Shows How\" involves demonstration of learning through simulations and OSCEs."
+  },
+  {
+    "q": "The Jefferson Scale of Empathy (JSE) is a scientifically validated tool used to measure:",
+    "options": [
+      "a- Clinical knowledge",
+      "b- Soft skills and empathy",
+      "c- Nurse collaboration",
+      "d- Medical errors"
+    ],
+    "correct": 1,
+    "rationale": "The Jefferson Scales are tools used to measure critical \"soft skills\" in healthcare, with the most famous being the Jefferson Scale of Empathy (JSE)."
+  },
+  {
+    "q": "Which evaluation method involves only two possible outcomes, such as \"Pass/Fail\" or \"Yes/No\"?",
+    "options": [
+      "a- Dichotomous evaluation",
+      "b- AAAQ framework",
+      "c- Virtue ethics",
+      "d- Consequentialist theory"
+    ],
+    "correct": 0,
+    "rationale": "A dichotomous evaluation refers to an assessment method where there are only two possible outcomes or categories."
+  },
+  {
+    "q": "Professional competence is defined as a fusion of:",
+    "options": [
+      "a- Knowledge, skills, and behavior",
+      "b- Empathy, sympathy, and care",
+      "c- Rules, laws, and regulations",
+      "d- Authority, dependence, and legitimacy"
+    ],
+    "correct": 0,
+    "rationale": "Professional competence is a fusion of knowledge, skills, and behavior to improve continuously."
+  },
+  {
+    "q": "The majority of professional misconduct and medical errors arise from:",
+    "options": [
+      "a- Lack of resources",
+      "b- Poor clinical skills",
+      "c- Communication problems",
+      "d- Outdated medical equipment"
+    ],
+    "correct": 2,
+    "rationale": "Majority of professional misconduct and medical errors arise from communication problems."
+  },
+  {
+    "q": "Patience and active listening to patients' problems indicate that a professional has an extraordinary:",
+    "options": [
+      "a- Intelligence Quotient (IQ)",
+      "b- Emotional Quotient (EQ)",
+      "c- Social status",
+      "d- Traditional authority"
+    ],
+    "correct": 1,
+    "rationale": "A professional with these attributes (patience and active listening) indicates having an extraordinary emotional quotient."
+  },
+  {
+    "q": "When students learn professionalism by watching how older doctors behave in real life rather than from lectures, this is known as:",
+    "options": [
+      "a- The AAAQ Framework",
+      "b- The Hidden Curriculum",
+      "c- The Jefferson Scale",
+      "d- Lifelong learning"
+    ],
+    "correct": 1,
+    "rationale": "Students often learn professionalism by watching how older doctors and residents behave in real life, which is called the \"Hidden Curriculum\"."
+  },
+  {
+    "q": "In the AAAQ framework for the right to health, \"Accessibility\" means services must be:",
+    "options": [
+      "a- Scientifically appropriate",
+      "b- Ethically sound",
+      "c- Physically and economically reachable for everyone",
+      "d- Available in sufficient quantity"
+    ],
+    "correct": 2,
+    "rationale": "Accessibility means physically and economically reachable for everyone without discrimination."
+  },
+  {
+    "q": "Under the AAAQ framework, ensuring that medical services are scientifically and medically appropriate falls under:",
+    "options": [
+      "a- Availability",
+      "b- Accessibility",
+      "c- Acceptability",
+      "d- Quality"
+    ],
+    "correct": 3,
+    "rationale": "Quality requires that services be scientifically and medically appropriate."
+  },
+  {
+    "q": "Rejecting someone for insurance or employment because their genes show a predisposition to a disease is called:",
+    "options": [
+      "a- Genetic Modification",
+      "b- Genetic Discrimination",
+      "c- Scientific Complication",
+      "d- Gross Negligence"
+    ],
+    "correct": 1,
+    "rationale": "Genetic Discrimination occurs when it is illegal to discriminate against someone based on their genetic traits, such as an insurance company rejecting someone."
+  },
+  {
+    "q": "The Egyptian Medical Responsibility Law that significantly updates the relationship between doctors and patients is:",
+    "options": [
+      "a- Law No. 18 of 2014",
+      "b- Law No. 13 of 2025",
+      "c- Article 238",
+      "d- The Manchester Rule"
+    ],
+    "correct": 1,
+    "rationale": "Egypt enacted a new Medical Responsibility Law (Law No. 13 of 2025)."
+  },
+  {
+    "q": "Which article in the 2014 Egyptian Constitution explicitly guarantees the right to health for all citizens?",
+    "options": [
+      "a- Article 18",
+      "b- Article 238",
+      "c- Article 13",
+      "d- Article 1"
+    ],
+    "correct": 0,
+    "rationale": "The Egyptian system is built on Article 18 of the 2014 Constitution, which explicitly guarantees the right to health."
+  },
+  {
+    "q": "Under the 2025 Egyptian Law, foreseeable developments that do not trigger liability if professional standards are followed are called:",
+    "options": [
+      "a- Ordinary Errors",
+      "b- Gross Negligence",
+      "c- Scientific Complications",
+      "d- Manslaughter"
+    ],
+    "correct": 2,
+    "rationale": "Scientific Complications are recognized as \"foreseeable developments\" that do not trigger liability if the doctor follows professional standards."
+  },
+  {
+    "q": "According to the 2025 Medical Responsibility Law in Egypt, an \"Ordinary Error\" is usually punished by:",
+    "options": [
+      "a- Up to 5 years in prison",
+      "b- Revocation of license",
+      "c- Fines rather than jail time",
+      "d- Mandatory community service"
+    ],
+    "correct": 2,
+    "rationale": "Ordinary Error is usually punished by fines rather than jail time."
+  },
+  {
+    "q": "Serious deviations from medical standards punishable by up to 5 years in prison and heavy fines are classified as:",
+    "options": [
+      "a- Scientific Complications",
+      "b- Ordinary Errors",
+      "c- Gross Negligence",
+      "d- Minor misconduct"
+    ],
+    "correct": 2,
+    "rationale": "Gross Negligence involves serious deviations from medical standards and remains a criminal offense, punishable by up to 5 years in prison."
+  },
+  {
+    "q": "Medical authority comes from two main sources: Dependence and:",
+    "options": [
+      "a- Legitimacy",
+      "b- Monopoly",
+      "c- Wealth",
+      "d- Altruism"
+    ],
+    "correct": 0,
+    "rationale": "Doctors have authority that comes from two main sources: Legitimacy and Dependence."
+  },
+  {
+    "q": "The power to define illness, diagnose, and explain what symptoms mean is known as:",
+    "options": [
+      "a- Social authority",
+      "b- Cultural authority",
+      "c- Traditional authority",
+      "d- Charismatic authority"
+    ],
+    "correct": 1,
+    "rationale": "Cultural authority is the power to define illness, diagnose, and explain what symptoms mean."
+  },
+  {
+    "q": "When a doctor leads a team of nurses and technicians, they are exercising:",
+    "options": [
+      "a- First-person autonomy",
+      "b- Cultural authority",
+      "c- Social authority",
+      "d- Traditional authority"
+    ],
+    "correct": 2,
+    "rationale": "Social authority is when doctors give advice, instructions, or lead teams like nurses and technicians."
+  },
+  {
+    "q": "Which type of authority is based on wisdom, ethics, and balanced judgment?",
+    "options": [
+      "a- Charismatic authority",
+      "b- Traditional authority",
+      "c- Rational authority",
+      "d- Cultural authority"
+    ],
+    "correct": 2,
+    "rationale": "Rational authority is the best kind; based on wisdom, ethics, and balanced judgment."
+  },
+  {
+    "q": "Doing what you believe is right for yourself based on your own values is called:",
+    "options": [
+      "a- First-person autonomy",
+      "b- Second-person autonomy",
+      "c- Utilitarianism",
+      "d- Beneficence"
+    ],
+    "correct": 0,
+    "rationale": "First-person autonomy is doing what you believe is right for yourself, based on your own values and responsibility."
+  },
+  {
+    "q": "Respecting others' choices and not interfering with them is known as:",
+    "options": [
+      "a- First-person autonomy",
+      "b- Second-person autonomy",
+      "c- Fidelity",
+      "d- Reparation"
+    ],
+    "correct": 1,
+    "rationale": "Second-person autonomy is respecting others' choices, not interfering with them, and holding them accountable."
+  },
+  {
+    "q": "Which moral theory judges actions primarily based on their outcomes or consequences?",
+    "options": [
+      "a- Deontological theory",
+      "b- Virtue ethics",
+      "c- Consequentialist theory",
+      "d- Traditional authority"
+    ],
+    "correct": 2,
+    "rationale": "Consequentialism is a moral theory that judges actions based on their outcomes or consequences."
+  },
+  {
+    "q": "The deontological principle of \"Non-maleficence\" strictly means:",
+    "options": [
+      "a- Keep promises",
+      "b- Do no harm",
+      "c- Be fair",
+      "d- Recognize kindness"
+    ],
+    "correct": 1,
+    "rationale": "Non-maleficence means to do no harm."
+  },
+  {
+    "q": "Which ethical theory emphasizes the development of good character traits and what a person \"is becoming\"?",
+    "options": [
+      "a- Utilitarianism",
+      "b- Deontological theory",
+      "c- Consequentialism",
+      "d- Virtue ethics"
+    ],
+    "correct": 3,
+    "rationale": "Virtue ethics focuses on what a person is and is becoming, emphasizing the development of good character traits."
+  }
+];
+
+// مفتاح فريد للتخزين المحلي بناءً على اسم الامتحان لمنع تداخل الامتحانات المختلفة
+const localStorageKey = "exam_state_" + btoa("HIGH-YIELD MEDICAL PROFESSIONALISM MCQs");
+
+let activeQuestionsList = [...masterExamSet];
+let currentTrackIdx = 0;
+let sessionScore = 0;
+let trackingSelections = new Array(activeQuestionsList.length).fill(null);
+let wrongQuestionsIndices = [];
+
+function loadExamStateFromStorage() {
+    let savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+        try {
+            let parsed = JSON.parse(savedState);
+            currentTrackIdx = parsed.currentTrackIdx || 0;
+            sessionScore = parsed.sessionScore || 0;
+            trackingSelections = parsed.trackingSelections || new Array(activeQuestionsList.length).fill(null);
+            
+            if (parsed.wrongQuestionsText && parsed.wrongQuestionsText.length > 0) {
+                wrongQuestionsIndices = masterExamSet.filter(item => parsed.wrongQuestionsText.includes(item.q));
+            }
+            
+            if (parsed.customBannerText) {
+                document.getElementById("globalPrayerBanner").innerText = parsed.customBannerText;
+            }
+            
+            if (parsed.isFinished) {
+                displayFinalSummaryReport();
+                return;
+            }
+        } catch (e) {
+            console.error("Error parsing local storage state", e);
+        }
+    }
+    renderActiveQuizSet();
+}
+
+function saveExamStateToStorage(isFinished = false) {
+    let stateObj = {
+        currentTrackIdx: currentTrackIdx,
+        sessionScore: sessionScore,
+        trackingSelections: trackingSelections,
+        wrongQuestionsText: wrongQuestionsIndices.map(item => item.q),
+        customBannerText: document.getElementById("globalPrayerBanner").innerText,
+        isFinished: isFinished
+    };
+    localStorage.setItem(localStorageKey, JSON.stringify(stateObj));
+}
+
+function launchExamEnvironment() {
+    let inputPrayer = document.getElementById("userCustomPrayerInput").value.trim();
+    let finalBannerText = inputPrayer !== "" ? "💡 " + inputPrayer + " 💡" : "💡 " + defaultPrayerText + " 💡";
+    
+    document.getElementById("globalPrayerBanner").innerText = finalBannerText;
+    document.getElementById("introScreen").style.display = "none";
+    document.getElementById("globalPrayerBanner").style.display = "block";
+    document.getElementById("examWrapper").style.display = "block";
+    
+    // حفظ النص المخصص فور الدخول
+    let savedState = localStorage.getItem(localStorageKey);
+    if (!savedState) {
+        saveExamStateToStorage(false);
+    }
+    
+    loadExamStateFromStorage();
+}
+
+function renderActiveQuizSet() {
+    const container = document.getElementById('dynamicQuizContainer');
+    container.innerHTML = '';
+    
+    activeQuestionsList.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = `question-card ${index === currentTrackIdx ? 'active' : ''}`;
+        card.id = `q-card-${index}`;
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = item.q;
+        card.appendChild(qText);
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+        
+        item.options.forEach((optionText, optionIndex) => {
+            const optionButton = document.createElement('button');
+            optionButton.className = 'option-item';
+            optionButton.innerText = optionText;
+            optionButton.onclick = (e) => processSelectedAnswer(index, optionIndex, e);
+            
+            if (trackingSelections[index] !== null) {
+                if (optionIndex === item.correct) {
+                    optionButton.classList.add('correct');
+                } else if (optionIndex === trackingSelections[index]) {
+                    optionButton.classList.add('incorrect');
+                }
+            }
+            optionsDiv.appendChild(optionButton);
+        });
+        card.appendChild(optionsDiv);
+        
+        const explanationBoxElement = document.createElement('div');
+        explanationBoxElement.className = 'explanation-box';
+        explanationBoxElement.id = `explanation-box-${index}`;
+        explanationBoxElement.innerHTML = `<h4>💡 Rationale:</h4>${item.rationale}`;
+        
+        if (trackingSelections[index] !== null) {
+            explanationBoxElement.style.display = 'block';
+        }
+        card.appendChild(explanationBoxElement);
+        
+        container.appendChild(card);
+    });
+    
+    document.getElementById('scoreBadge').innerText = `Score: ${sessionScore}`;
+    document.getElementById('prevQuestionBtn').disabled = currentTrackIdx === 0;
+    if (currentTrackIdx === activeQuestionsList.length - 1) {
+        document.getElementById('nextQuestionBtn').innerText = 'Submit Assessment';
+    } else {
+        document.getElementById('nextQuestionBtn').innerText = 'Next Question';
+    }
+    updateInterfaceState();
+}
+
+function processSelectedAnswer(questionIndex, chosenIndex, event) {
+    if (trackingSelections[questionIndex] !== null) return;
+    
+    trackingSelections[questionIndex] = chosenIndex;
+    const currentQuestionData = activeQuestionsList[questionIndex];
+    const cardElement = document.getElementById(`q-card-${questionIndex}`);
+    const optionButtons = cardElement.querySelectorAll('.option-item');
+    const feedbackBox = document.getElementById('explanation-box-' + questionIndex);
+    
+    if (chosenIndex === currentQuestionData.correct) {
+        optionButtons[chosenIndex].classList.add('correct');
+        sessionScore++;
+        triggerTopToBottomCascade();
+    } else {
+        optionButtons[chosenIndex].classList.add('incorrect');
+        optionButtons[currentQuestionData.correct].classList.add('correct');
+        if (!wrongQuestionsIndices.includes(currentQuestionData)) {
+            wrongQuestionsIndices.push(currentQuestionData);
+        }
+    }
+    
+    document.getElementById('scoreBadge').innerText = `Score: ${sessionScore}`;
+    feedbackBox.style.display = 'block';
+    saveExamStateToStorage(false);
+}
+
+function triggerTopToBottomCascade() {
+    const cascadeGems = ['✨', '⭐', '❤️', '💖', '🌟', '💕', '💫'];
+    for (let i = 0; i < 22; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'heart-particle';
+        particle.innerText = cascadeGems[Math.floor(Math.random() * cascadeGems.length)];
+        
+        const randomLeft = Math.random() * 100;
+        particle.style.left = `${randomLeft}%`;
+        
+        const moveX = (Math.random() - 0.5) * 140;
+        const moveRot = (Math.random() - 0.5) * 540;
+        
+        particle.style.setProperty('--x-move', `${moveX}px`);
+        particle.style.setProperty('--rot-move', `${moveRot}deg`);
+        
+        particle.style.fontSize = `${Math.floor(Math.random() * 10) + 18}px`;
+        const randomDelay = Math.random() * 0.5;
+        particle.style.animationDelay = `${randomDelay}s`;
+        
+        document.body.appendChild(particle);
+        setTimeout(() => { particle.remove(); }, 2400);
+    }
+}
+
+function navigateQuestion(direction) {
+    const currentlyActiveCard = document.getElementById(`q-card-${currentTrackIdx}`);
+    if (currentlyActiveCard) {
+        currentlyActiveCard.classList.remove('active');
+    }
+    
+    currentTrackIdx += direction;
+    saveExamStateToStorage(false);
+    
+    if (currentTrackIdx >= activeQuestionsList.length) {
+        displayFinalSummaryReport();
+    } else {
+        const nextTargetCard = document.getElementById(`q-card-${currentTrackIdx}`);
+        if (nextTargetCard) {
+            nextTargetCard.classList.add('active');
+        }
+        
+        document.getElementById('prevQuestionBtn').disabled = currentTrackIdx === 0;
+        if (currentTrackIdx === activeQuestionsList.length - 1) {
+            document.getElementById('nextQuestionBtn').innerText = 'Submit Assessment';
+        } else {
+            document.getElementById('nextQuestionBtn').innerText = 'Next Question';
+        }
+        updateInterfaceState();
+    }
+}
+
+function updateInterfaceState() {
+    document.getElementById('questionNum').innerText = `Question ${currentTrackIdx + 1} of ${activeQuestionsList.length}`;
+    const horizontalProgressPercent = (currentTrackIdx / activeQuestionsList.length) * 100;
+    document.getElementById('progressBarFill').style.width = `${horizontalProgressPercent}%`;
+}
+
+function displayFinalSummaryReport() {
+    saveExamStateToStorage(true);
+    document.getElementById('dynamicQuizContainer').style.display = 'none';
+    document.querySelector('.quiz-metrics').style.display = 'none';
+    document.querySelector('.progress-bar').style.display = 'none';
+    document.getElementById('prevQuestionBtn').style.display = 'none';
+    document.getElementById('nextQuestionBtn').style.display = 'none';
+    
+    document.getElementById('finalSummaryPanel').style.display = 'block';
+    document.getElementById('finalScoreDisplay').innerText = `${sessionScore} / ${activeQuestionsList.length}`;
+    
+    const retakeWrongBtn = document.getElementById('retakeWrongBtn');
+    if (wrongQuestionsIndices.length > 0) {
+        retakeWrongBtn.style.display = 'inline-block';
+        document.getElementById('summaryMessageText').innerText = `لديك ${wrongQuestionsIndices.length} أخطاء طفيفة، اضغط بالأسفل لاستهدافها وحلها بشكل مباشر!`;
+    } else {
+        retakeWrongBtn.style.display = 'none';
+        document.getElementById('summaryMessageText').innerText = "مذهل! لقد قمت بحل كافة الأسئلة بنجاح وتفوق ساحق 100%!";
+    }
+}
+
+function resetFullExamState() {
+    localStorage.removeItem(localStorageKey);
+    window.location.reload();
+}
+
+function startWrongQuestionsOnlyMode() {
+    activeQuestionsList = [...wrongQuestionsIndices];
+    wrongQuestionsIndices = [];
+    currentTrackIdx = 0;
+    sessionScore = 0;
+    trackingSelections = new Array(activeQuestionsList.length).fill(null);
+    saveExamStateToStorage(false);
+    
+    document.getElementById('finalSummaryPanel').style.display = 'none';
+    document.getElementById('dynamicQuizContainer').style.display = 'block';
+    document.querySelector('.quiz-metrics').style.display = 'flex';
+    document.querySelector('.progress-bar').style.display = 'block';
+    document.getElementById('prevQuestionBtn').style.display = 'inline-block';
+    document.getElementById('nextQuestionBtn').style.display = 'inline-block';
+    document.getElementById('nextQuestionBtn').innerText = activeQuestionsList.length === 1 ? 'Submit Assessment' : 'Next Question';
+    document.getElementById('scoreBadge').innerText = `Score: 0`;
+    
+    renderActiveQuizSet();
+}
+
+// فحص أولي للـ LocalStorage؛ إذا كان الطالب مسجلاً مسبقاً، تخطى شاشة البداية مباشرة حفاظاً على تقدمه
+window.onload = function() {
+    let savedState = localStorage.getItem(localStorageKey);
+    if (savedState) {
+        launchExamEnvironment();
+    } else {
+        playIntroTypewriter();
+    }
+};
+</script>
+
+</body>
+</html>
+<script id="exam-metadata" type="application/json">{"filename":"medical_ethics___60_mcqs.html","title":"HIGH-YIELD MEDICAL PROFESSIONALISM MCQs","prayer":"💚 لو الملف ده سهل عليكم أي حاجة، أتمنى تفتكروني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح 💚","templateName":"template_1.html","questions":[{"q":"Which of the following is considered one of the three essential bases of medical professionalism?","options":["a- Financial wealth","b- Communicative abilities","c- Political affiliation","d- Physical strength"],"correct":1,"rationale":"Professionalism is a type of knowledge reached from a starting point of three essential bases: clinical knowledge, communicative abilities, and ethical/legal understanding."},{"q":"Excellence, humanism, accountability, and altruism are considered the:","options":["a- Jefferson scales","b- Manchester rules","c- Core values of medical professionalism","d- Deontological principles"],"correct":2,"rationale":"These elements are the basis upon which the characteristics and core values of medical professionalism are built: excellence, humanism, accountability, and altruism."},{"q":"What is considered the \"backbone\" of physician-patient professional relationships?","options":["a- Empathy","b- Sympathy","c- Traditional authority","d- First-person autonomy"],"correct":0,"rationale":"Empathy is all about the human need for understanding and is the backbone of physician-patient professional relationships."},{"q":"While compassion binds physicians and patients, what transforms this bond into an instrument for healing?","options":["a- Rational authority","b- Empathy","c- Monopoly","d- OSCEs"],"correct":1,"rationale":"Empathy transforms this bond into an instrument for caring and healing."},{"q":"What was the purpose of the Manchester Infirmary Rules?","options":["a- To teach medical students anatomy","b- To regulate hospital administration and patient care","c- To introduce the Medical Responsibility Law","d- To test clinical skills"],"correct":1,"rationale":"These rules were created to regulate hospital administration, patient care, and the responsibilities of medical staff."},{"q":"In Miller’s Pyramid of Clinical Competence, which level represents performing clinical tasks independently?","options":["a- Knows","b- Knows How","c- Shows How","d- Does"],"correct":3,"rationale":"At the top of the pyramid is \"Does\", where learners perform clinical tasks independently, demonstrating full competence."},{"q":"According to Miller's Pyramid, OSCEs (Objective Structured Clinical Examinations) are used to assess which level?","options":["a- Knows","b- Knows How","c- Shows How","d- Does"],"correct":2,"rationale":"\"Shows How\" involves demonstration of learning through simulations and OSCEs."},{"q":"The Jefferson Scale of Empathy (JSE) is a scientifically validated tool used to measure:","options":["a- Clinical knowledge","b- Soft skills and empathy","c- Nurse collaboration","d- Medical errors"],"correct":1,"rationale":"The Jefferson Scales are tools used to measure critical \"soft skills\" in healthcare, with the most famous being the Jefferson Scale of Empathy (JSE)."},{"q":"Which evaluation method involves only two possible outcomes, such as \"Pass/Fail\" or \"Yes/No\"?","options":["a- Dichotomous evaluation","b- AAAQ framework","c- Virtue ethics","d- Consequentialist theory"],"correct":0,"rationale":"A dichotomous evaluation refers to an assessment method where there are only two possible outcomes or categories."},{"q":"Professional competence is defined as a fusion of:","options":["a- Knowledge, skills, and behavior","b- Empathy, sympathy, and care","c- Rules, laws, and regulations","d- Authority, dependence, and legitimacy"],"correct":0,"rationale":"Professional competence is a fusion of knowledge, skills, and behavior to improve continuously."},{"q":"The majority of professional misconduct and medical errors arise from:","options":["a- Lack of resources","b- Poor clinical skills","c- Communication problems","d- Outdated medical equipment"],"correct":2,"rationale":"Majority of professional misconduct and medical errors arise from communication problems."},{"q":"Patience and active listening to patients' problems indicate that a professional has an extraordinary:","options":["a- Intelligence Quotient (IQ)","b- Emotional Quotient (EQ)","c- Social status","d- Traditional authority"],"correct":1,"rationale":"A professional with these attributes (patience and active listening) indicates having an extraordinary emotional quotient."},{"q":"When students learn professionalism by watching how older doctors behave in real life rather than from lectures, this is known as:","options":["a- The AAAQ Framework","b- The Hidden Curriculum","c- The Jefferson Scale","d- Lifelong learning"],"correct":1,"rationale":"Students often learn professionalism by watching how older doctors and residents behave in real life, which is called the \"Hidden Curriculum\"."},{"q":"In the AAAQ framework for the right to health, \"Accessibility\" means services must be:","options":["a- Scientifically appropriate","b- Ethically sound","c- Physically and economically reachable for everyone","d- Available in sufficient quantity"],"correct":2,"rationale":"Accessibility means physically and economically reachable for everyone without discrimination."},{"q":"Under the AAAQ framework, ensuring that medical services are scientifically and medically appropriate falls under:","options":["a- Availability","b- Accessibility","c- Acceptability","d- Quality"],"correct":3,"rationale":"Quality requires that services be scientifically and medically appropriate."},{"q":"Rejecting someone for insurance or employment because their genes show a predisposition to a disease is called:","options":["a- Genetic Modification","b- Genetic Discrimination","c- Scientific Complication","d- Gross Negligence"],"correct":1,"rationale":"Genetic Discrimination occurs when it is illegal to discriminate against someone based on their genetic traits, such as an insurance company rejecting someone."},{"q":"The Egyptian Medical Responsibility Law that significantly updates the relationship between doctors and patients is:","options":["a- Law No. 18 of 2014","b- Law No. 13 of 2025","c- Article 238","d- The Manchester Rule"],"correct":1,"rationale":"Egypt enacted a new Medical Responsibility Law (Law No. 13 of 2025)."},{"q":"Which article in the 2014 Egyptian Constitution explicitly guarantees the right to health for all citizens?","options":["a- Article 18","b- Article 238","c- Article 13","d- Article 1"],"correct":0,"rationale":"The Egyptian system is built on Article 18 of the 2014 Constitution, which explicitly guarantees the right to health."},{"q":"Under the 2025 Egyptian Law, foreseeable developments that do not trigger liability if professional standards are followed are called:","options":["a- Ordinary Errors","b- Gross Negligence","c- Scientific Complications","d- Manslaughter"],"correct":2,"rationale":"Scientific Complications are recognized as \"foreseeable developments\" that do not trigger liability if the doctor follows professional standards."},{"q":"According to the 2025 Medical Responsibility Law in Egypt, an \"Ordinary Error\" is usually punished by:","options":["a- Up to 5 years in prison","b- Revocation of license","c- Fines rather than jail time","d- Mandatory community service"],"correct":2,"rationale":"Ordinary Error is usually punished by fines rather than jail time."},{"q":"Serious deviations from medical standards punishable by up to 5 years in prison and heavy fines are classified as:","options":["a- Scientific Complications","b- Ordinary Errors","c- Gross Negligence","d- Minor misconduct"],"correct":2,"rationale":"Gross Negligence involves serious deviations from medical standards and remains a criminal offense, punishable by up to 5 years in prison."},{"q":"Medical authority comes from two main sources: Dependence and:","options":["a- Legitimacy","b- Monopoly","c- Wealth","d- Altruism"],"correct":0,"rationale":"Doctors have authority that comes from two main sources: Legitimacy and Dependence."},{"q":"The power to define illness, diagnose, and explain what symptoms mean is known as:","options":["a- Social authority","b- Cultural authority","c- Traditional authority","d- Charismatic authority"],"correct":1,"rationale":"Cultural authority is the power to define illness, diagnose, and explain what symptoms mean."},{"q":"When a doctor leads a team of nurses and technicians, they are exercising:","options":["a- First-person autonomy","b- Cultural authority","c- Social authority","d- Traditional authority"],"correct":2,"rationale":"Social authority is when doctors give advice, instructions, or lead teams like nurses and technicians."},{"q":"Which type of authority is based on wisdom, ethics, and balanced judgment?","options":["a- Charismatic authority","b- Traditional authority","c- Rational authority","d- Cultural authority"],"correct":2,"rationale":"Rational authority is the best kind; based on wisdom, ethics, and balanced judgment."},{"q":"Doing what you believe is right for yourself based on your own values is called:","options":["a- First-person autonomy","b- Second-person autonomy","c- Utilitarianism","d- Beneficence"],"correct":0,"rationale":"First-person autonomy is doing what you believe is right for yourself, based on your own values and responsibility."},{"q":"Respecting others' choices and not interfering with them is known as:","options":["a- First-person autonomy","b- Second-person autonomy","c- Fidelity","d- Reparation"],"correct":1,"rationale":"Second-person autonomy is respecting others' choices, not interfering with them, and holding them accountable."},{"q":"Which moral theory judges actions primarily based on their outcomes or consequences?","options":["a- Deontological theory","b- Virtue ethics","c- Consequentialist theory","d- Traditional authority"],"correct":2,"rationale":"Consequentialism is a moral theory that judges actions based on their outcomes or consequences."},{"q":"The deontological principle of \"Non-maleficence\" strictly means:","options":["a- Keep promises","b- Do no harm","c- Be fair","d- Recognize kindness"],"correct":1,"rationale":"Non-maleficence means to do no harm."},{"q":"Which ethical theory emphasizes the development of good character traits and what a person \"is becoming\"?","options":["a- Utilitarianism","b- Deontological theory","c- Consequentialism","d- Virtue ethics"],"correct":3,"rationale":"Virtue ethics focuses on what a person is and is becoming, emphasizing the development of good character traits."}],"repoName":"medical-professionalism-mcqs--2","liveUrl":"https://IbrahimMedExams.github.io/medical-professionalism-mcqs--2/","questionsCount":30}</script>
